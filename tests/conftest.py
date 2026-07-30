@@ -5,13 +5,13 @@ from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import *
 
-@pytest.fixture
-def open_browser(driver):
-    driver.get(URL_BROWSER)
 
 @pytest.fixture
-def exit_browser(driver):
+def browser():
+    driver = webdriver.Chrome()
+    yield driver
     driver.quit()
+
 
 @pytest.fixture
 def fill_registration_form(driver):

@@ -36,6 +36,4 @@ SECTION_BUILD_BURGER = (By.XPATH, "//h1[text()='Соберите бургер']"
 SECTION_FILLINGS = (By.XPATH, "//span[contains(text(), 'Начинки')]")  # Раздел "Начинки" в Конструкторе
 SECTION_SAUCES = (By.XPATH, "//span[contains(text(), 'Соусы')]")  # Раздел "Соусы" в Конструкторе
 SECTION_BUNS = (By.XPATH, "//span[contains(text(), 'Булки')]")  # Раздел "Булки" в Конструкторе
-TEXT_FILLINGS = (By.XPATH, "//h2[text()='Начинки']") # Подзаголовок "Начинки"
-TEXT_SAUCES = (By.XPATH, "//h2[text()='Соусы']") # Подзаголовок "Соусы"
-TEXT_BUNS = (By.XPATH, "//h2[text()='Булки']") # Подзаголовок "Булки"
+CLASS_ACTIVE_SECTION_CONSTRUCTOR = (By.CLASS_NAME, "tab_tab__1SPyG tab_tab_type_current__2BEPc pt-4 pr-10 pb-4 pl-10 noselect") 

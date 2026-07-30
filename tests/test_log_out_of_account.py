@@ -8,9 +8,8 @@ from locators import *
 
 class TestExit:
 
-    def test_log_out_of_account(self, driver, open_browser, exit_browser, fill_registration_form):
-        driver = webdriver.Chrome()
-        open_browser(driver)
+    def test_log_out_of_account(self, driver, browser, fill_registration_form):
+        browser.get(URL_BROWSER)
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
         driver.find_element(BBUTTON_LOGIN_ACCOUNT).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
@@ -22,4 +21,3 @@ class TestExit:
         WebDriverWait(driver, 3).until(expected_conditions.url_to_be((URL_LOGIN)))
         current_url = driver.current_url
         assert current_url == URL_LOGIN
-        exit_browser(driver)

@@ -8,33 +8,26 @@ from locators import *
 
 class TestEntrance:
 
-    def test_login_from_the_main_page(self, driver, open_browser, exit_browser, fill_registration_form):
-        driver = webdriver.Chrome()
-        open_browser(driver)
+    def test_login_from_the_main_page(self, driver, browser, fill_registration_form):
+        browser.get(URL_BROWSER)
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
         driver.find_element(BUTTON_LOGIN_ACCOUNT).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
         fill_registration_form(driver)
-        WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
-        order_button = driver.find_element(BUTTON_PLACE_AN_ORDER)
+        order_button = WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
         assert order_button.is_displayed()
-        exit_browser(driver)
 
-    def test_login_via_your_personal_account(self, driver, open_browser, exit_browser, fill_registration_form):
-        driver = webdriver.Chrome()
-        open_browser(driver)
+    def test_login_via_your_personal_account(self, driver, browser, fill_registration_form):
+        browser.get(URL_BROWSER)
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((LINK_ACCOUNT_HEADER)))
         driver.find_element(LINK_ACCOUNT_HEADER).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
         fill_registration_form(driver)
-        WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
-        order_button = driver.find_element(BUTTON_PLACE_AN_ORDER)
+        order_button = WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
         assert order_button.is_displayed()
-        exit_browser(driver)
 
-    def test_log_in_via_the_registration_form(self, driver, open_browser, exit_browser, fill_registration_form):
-        driver = webdriver.Chrome()
-        open_browser(driver)
+    def test_log_in_via_the_registration_form(self, driver, browser, fill_registration_form):
+        browser.get(URL_BROWSER)
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
         driver.find_element(BUTTON_LOGIN_ACCOUNT).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
@@ -45,14 +38,11 @@ class TestEntrance:
         driver.find_element(LINK_LOGIN_FORM).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
         fill_registration_form(driver)
-        WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
-        order_button = driver.find_element(BUTTON_PLACE_AN_ORDER)
+        order_button = WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
         assert order_button.is_displayed()
-        exit_browser(driver)
 
-    def test_log_in_using_the_password_recovery_form(self, driver, open_browser, exit_browser, fill_registration_form):
-        driver = webdriver.Chrome()
-        open_browser(driver)
+    def test_log_in_using_the_password_recovery_form(self, driver, browser, fill_registration_form):
+        browser.get(URL_BROWSER)
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
         driver.find_element(BUTTON_LOGIN_ACCOUNT).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
@@ -61,7 +51,5 @@ class TestEntrance:
         driver.find_element(LINK_LOGIN_FORM).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
         fill_registration_form(driver)
-        WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
-        order_button = driver.find_element(BUTTON_PLACE_AN_ORDER)
+        order_button = WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located((BUTTON_PLACE_AN_ORDER)))
         assert order_button.is_displayed()
-        exit_browser(driver)
