@@ -1,6 +1,3 @@
-import pytest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import *
@@ -8,16 +5,11 @@ from locators import *
 
 class TestExit:
 
-    def test_log_out_of_account(self, driver, browser, fill_registration_form):
-        browser.get(URL_BROWSER)
-        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
-        driver.find_element(BBUTTON_LOGIN_ACCOUNT).click()
-        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TEXT_LOGIN)))
-        fill_registration_form(driver)
-        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((LINK_ACCOUNT)))
-        driver.find_element(LINK_ACCOUNT).click()
-        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((FORM_PROFILE)))
-        driver.find_element(BUTTON_LOGOUT).click()
-        WebDriverWait(driver, 3).until(expected_conditions.url_to_be((URL_LOGIN)))
-        current_url = driver.current_url
+    def test_log_out_of_account(self, browser, fill_registration_form_enter_button):
+        WebDriverWait(browser, 3).until(expected_conditions.visibility_of_element_located((LINK_ACCOUNT)))
+        browser.find_element(*LINK_ACCOUNT).click()
+        WebDriverWait(browser, 3).until(expected_conditions.visibility_of_element_located((FORM_PROFILE)))
+        browser.find_element(*BUTTON_LOGOUT).click()
+        WebDriverWait(browser, 3).until(expected_conditions.url_to_be((URL_LOGIN)))
+        current_url = browser.current_url
         assert current_url == URL_LOGIN
