@@ -36,3 +36,4 @@ SECTION_BUILD_BURGER = (By.XPATH, "//h1[text()='Соберите бургер']"
 SECTION_FILLINGS = (By.XPATH, "//span[contains(text(), 'Начинки')]/parent::div[contains(@class, 'tab_tab__')]")  # Раздел "Начинки" в Конструкторе
 SECTION_SAUCES = (By.XPATH, "//span[contains(text(), 'Соусы')]/parent::div[contains(@class, 'tab_tab__')]")  # Раздел "Соусы" в Конструкторе
 SECTION_BUNS = (By.XPATH, "//span[contains(text(), 'Булки')]/parent::div[contains(@class, 'tab_tab__')]")  # Раздел "Булки" в Конструкторе
+SECTION_BUNS_ACTIVE = (By.XPATH, "//span[contains(text(), 'Булки')]/parent::div[contains(@class, 'tab_tab_type_current')]")
