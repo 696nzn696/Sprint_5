@@ -22,5 +22,5 @@ class TestConstructor:
         WebDriverWait(browser, 3).until(expected_conditions.visibility_of_element_located((BUTTON_LOGIN_ACCOUNT)))
         browser.find_element(*SECTION_FILLINGS).click()
         browser.find_element(*SECTION_BUNS).click()
-        WebDriverWait(browser, 5).until(expected_conditions.presence_of_element_located((SECTION_BUNS_ACTIVE)))
+        WebDriverWait(browser, 5).until(expected_conditions.presence_of_element_located((By.XPATH, "//span[contains(text(), 'Булки')]/parent::div[contains(@class, 'tab_tab_type_current')]")))
         assert "tab_tab_type_current" in browser.find_element(*SECTION_BUNS).get_attribute("class")
